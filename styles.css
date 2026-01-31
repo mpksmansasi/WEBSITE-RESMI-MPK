@@ -1,0 +1,193 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  color: white;
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* Animated gradient background */
+  background: linear-gradient(-45deg, #4b0082, #6a0dad, #8f5fd1, #b39ddb);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+header {
+  text-align: center;
+  padding: 24px 20px 20px 20px;
+  background: linear-gradient(180deg, #3a006a 80%, rgba(106,13,173,0.7) 100%);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+header img {
+  max-width: 100px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 12px rgba(75,0,130,0.2);
+  /* Animasi melayang dengan jarak lebih pendek */
+  animation: floatLogo 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatLogo {
+  0% { transform: translateY(0);}
+  100% { transform: translateY(-8px);}
+}
+
+header h1 {
+  font-size: 2.5em;
+  margin: 0;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px #3a006a55;
+}
+
+section {
+  padding: 28px 20px 28px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(106,13,173,0.7) 0%, #8f5fd1 100%);
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 2px 16px rgba(75,0,130,0.08);
+  margin-bottom: 0;
+  animation: sectionFadeIn 1s cubic-bezier(.4,1.4,.6,1) 0.2s both;
+}
+
+@keyframes sectionFadeIn {
+  from { opacity: 0; transform: translateY(32px);}
+  to { opacity: 1; transform: none;}
+}
+
+section h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px #8a2be2;
+}
+
+section p {
+  font-size: 1.2em;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  text-shadow: 0 1px 4px #4b008233;
+}
+
+footer {
+  text-align: center;
+  padding: 14px 10px 12px 10px;
+  background: linear-gradient(0deg, #3a006a 80%, rgba(106,13,173,0.7) 100%);
+  box-shadow: 0 -2px 16px rgba(75,0,130,0.12);
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  border-radius: 24px 24px 0 0;
+}
+
+/* Page fade-in and fade-out transition */
+html {
+  /* Prevent FOUC (Flash Of Unstyled Content) */
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(.4,1.4,.6,1);
+}
+body {
+  transition: background 1.2s cubic-bezier(.4,1.4,.6,1), color 0.6s;
+}
+
+/* Fade-in for main content */
+main, header, footer, section {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(.4,1.4,.6,1), transform 0.7s cubic-bezier(.4,1.4,.6,1);
+}
+
+/* Navbar hover/active animation */
+.navbar a {
+  position: relative;
+  overflow: hidden;
+}
+.navbar a::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: #ede6f6;
+  transition: width 0.3s, left 0.3s;
+}
+.navbar a:hover::after, .navbar a.active::after {
+  width: 80%;
+  left: 10%;
+}
+
+/* Card hover effect */
+.jobdesc-card, .sosmed-card, .about-bordered {
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.jobdesc-card:hover, .sosmed-card:hover, .about-bordered:hover {
+  box-shadow: 0 6px 32px #4b008244;
+  transform: translateY(-4px) scale(1.015);
+}
+
+/* Button hover effect */
+.btn-form, .sosmed-link-btn {
+  transition: background 0.2s, transform 0.18s, box-shadow 0.18s;
+}
+.btn-form:hover, .sosmed-link-btn:hover {
+  box-shadow: 0 4px 18px #4b008244;
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2em;
+  }
+
+  section h2 {
+    font-size: 1.8em;
+  }
+
+  section p {
+    font-size: 1em;
+    padding: 0 10px;
+  }
+
+  header img {
+    max-width: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  section h2 {
+    font-size: 1.5em;
+  }
+
+  section p {
+    font-size: 0.9em;
+  }
+
+  header img {
+    max-width: 60px;
+  }
+}
+
+/* Fade-in on page load */
+@media screen {
+  html.loaded {
+    opacity: 1 !important;
+  }
+}

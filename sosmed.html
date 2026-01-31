@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPK - SMAN 1 SIMO</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat', Arial, sans-serif;
+  }
+  main {
+    flex: 1 0 auto;
+  }
+  footer {
+    flex-shrink: 0;
+  }
+  header h1, section h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  section p, footer, header {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 400;
+  }
+  .about-bordered {
+    display: block;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    margin-bottom: 24px;
+    position: relative;
+    box-shadow: none;
+    text-align: center;
+  }
+  .about-bordered h2 {
+    margin: 0;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 2em;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 24px #b39ddb33, 0 2px 8px #4b008233;
+    background: none;
+    line-height: 1.1;
+  }
+  .mpk-slogan {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 1.25em;
+    color: #ede6f6;
+    margin-top: 8px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    text-shadow: 0 2px 8px #4b008288;
+  }
+  .mpk-formal-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 700;
+    font-size: 2.5em;
+    letter-spacing: 1.5px;
+    color: #fff;
+    text-shadow: 0 2px 8px #4b008288;
+    margin: 0;
+  }
+  .navbar {
+    width: 100%;
+    background: linear-gradient(90deg, #4b0082 70%, #8f5fd1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px #4b008233;
+  }
+  .navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 8px;
+    display: flex;
+    gap: 24px;
+  }
+  .navbar li {
+    display: inline-block;
+  }
+  .navbar a {
+    display: block;
+    color: #fff;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 18px 18px;
+    font-size: 1.08em;
+    letter-spacing: 1px;
+    border-radius: 6px 6px 0 0;
+    transition: background 0.2s, color 0.2s;
+    text-transform: uppercase;
+  }
+  .navbar a:hover, .navbar a.active {
+    background: #6a0dad;
+    color: #ede6f6;
+  }
+  .sosmed-card {
+    max-width: 420px;
+    margin: 32px auto 0 auto;
+    background: rgba(75,0,130,0.08);
+    padding: 28px 22px 22px 22px;
+    border-radius: 18px;
+    box-shadow: 0 2px 12px #4b008244;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .sosmed-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: #6a0dad;
+    color: #fff;
+    padding: 16px 0;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 1.15em;
+    text-decoration: none;
+    box-shadow: 0 2px 12px #4b008244;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 0;
+    letter-spacing: 1px;
+    border: 2px solid #8f5fd1;
+    gap: 12px;
+  }
+  .sosmed-link-btn:hover {
+    background: #8f5fd1;
+    color: #fff;
+    transform: scale(1.04);
+  }
+  .sosmed-link-btn .icon {
+    display: inline-block;
+    vertical-align: middle;
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 3px;
+    margin-right: 10px;
+    box-shadow: 0 1px 6px #4b008244;
+  }
+  @media (max-width: 600px) {
+    .navbar ul {
+      gap: 8px;
+    }
+    .navbar a {
+      padding: 14px 8px;
+      font-size: 1em;
+    }
+    .sosmed-card {
+      max-width: 98vw;
+      padding: 18px 6vw 18px 6vw;
+    }
+    .sosmed-link-btn {
+      font-size: 1em;
+      padding: 12px 0;
+    }
+  }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <ul>
+    <li><a href="about2.html">UMUM</a></li>
+    <li><a href="sosmed.html" class="active">SOSMED</a></li>
+    <li><a href="jobdesc.html">JOBDESC</a></li>
+    <li><a href="pendaftaran.html">PENDAFTARAN</a></li>
+  </ul>
+</nav>
+<header>
+  <img src="mpklogo.png" alt="MPK Logo">
+  <h1 class="mpk-formal-title">MPK SMAN 1 SIMO</h1>
+  <div class="mpk-slogan">Bersatu Dalam Satu Asa</div>
+</header>
+<main>
+  <section id="sosmed">
+    <div class="about-bordered">
+      <h2>Sosial Media MPK</h2>
+    </div>
+    <p style="color:#fff; max-width:700px; margin:0 auto 18px auto;">
+      Ikuti kami di media sosial untuk update kegiatan, informasi terbaru, dan berbagai aktivitas menarik MPK SMAN 1 SIMO.
+    </p>
+    <div class="sosmed-card">
+      <a href="https://instagram.com/mpksman1simo" target="_blank" class="sosmed-link-btn" style="border-color:#e1306c;">
+        Instagram MPK
+      </a>
+      <a href="https://www.tiktok.com/@mpksmansasi?is_from_webapp=1&sender_device=pc" target="_blank" class="sosmed-link-btn" style="border-color:#25f4ee;">
+        TikTok MPK
+      </a>
+    </div>
+    <p style="color:#ede6f6; margin-top:24px; text-align:center;">Jangan lupa follow dan dukung kami!</p>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2025 MPK - All Rights Reserved</p>
+  <p>Develops by MPK SMAN 1 SIMO</p>
+</footer>
+<script>
+  // Fade-in on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    document.documentElement.classList.add('loaded');
+    setTimeout(function() {
+      document.querySelectorAll('main,header,footer,section').forEach(function(el){
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    }, 50);
+  });
+</script>
+</body>
+</html>

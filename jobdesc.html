@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPK - SMAN 1 SIMO</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat', Arial, sans-serif;
+  }
+  main {
+    flex: 1 0 auto;
+  }
+  footer {
+    flex-shrink: 0;
+  }
+  header h1, section h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  section p, footer, header {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 400;
+  }
+  .about-bordered {
+    display: block;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    margin-bottom: 24px;
+    position: relative;
+    box-shadow: none;
+    text-align: center;
+  }
+  .about-bordered h2 {
+    margin: 0;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 2em;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 24px #b39ddb33, 0 2px 8px #4b008233;
+    background: none;
+    line-height: 1.1;
+  }
+  .mpk-slogan {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 1.25em;
+    color: #ede6f6;
+    margin-top: 8px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    text-shadow: 0 2px 8px #4b008288;
+  }
+  .mpk-formal-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 700;
+    font-size: 2.5em;
+    letter-spacing: 1.5px;
+    color: #fff;
+    text-shadow: 0 2px 8px #4b008288;
+    margin: 0;
+  }
+  .navbar {
+    width: 100%;
+    background: linear-gradient(90deg, #4b0082 70%, #8f5fd1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px #4b008233;
+  }
+  .navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 8px;
+    display: flex;
+    gap: 24px;
+  }
+  .navbar li {
+    display: inline-block;
+  }
+  .navbar a {
+    display: block;
+    color: #fff;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 18px 18px;
+    font-size: 1.08em;
+    letter-spacing: 1px;
+    border-radius: 6px 6px 0 0;
+    transition: background 0.2s, color 0.2s;
+    text-transform: uppercase;
+  }
+  .navbar a:hover, .navbar a.active {
+    background: #6a0dad;
+    color: #ede6f6;
+  }
+  .jobdesc-card {
+    max-width: 700px;
+    margin: 32px auto 0 auto;
+    background: rgba(75,0,130,0.08);
+    padding: 28px 22px 22px 22px;
+    border-radius: 18px;
+    box-shadow: 0 2px 12px #4b008244;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .jobdesc-card h3 {
+    color: #fff;
+    margin-top: 24px;
+    margin-bottom: 0; /* hilangkan jarak bawah, dempet ke list */
+    text-align: left;
+    width: 100%;
+    font-size: 1.18em;
+  }
+  .jobdesc-card ul, .jobdesc-card p {
+    color: #ede6f6;
+    max-width: 700px;
+    margin: 0 auto 24px auto;
+    padding-left: 8px; /* dari 22px menjadi 8px, atau bisa 0 */
+    margin-left: 0;    /* hilangkan margin bawaan browser */
+    text-align: left;
+    font-size: 1em;
+  }
+  .jobdesc-card ul ul {
+    margin-top: 8px;
+    margin-bottom: 0;
+  }
+  .jobdesc-card > p {
+    color: #fff;
+    text-align: left;
+    margin-bottom: 18px;
+    padding-left: 0;
+    font-size: 1.08em;
+  }
+  .jobdesc-card h3:first-of-type {
+    margin-top: 0;
+  }
+  @media (max-width: 600px) {
+    .navbar ul {
+      gap: 8px;
+    }
+    .navbar a {
+      padding: 14px 8px;
+      font-size: 1em;
+    }
+    .jobdesc-card {
+      max-width: 98vw;
+      padding: 18px 6vw 18px 6vw;
+    }
+    .jobdesc-card ul, .jobdesc-card p {
+      font-size: 0.97em;
+    }
+    .jobdesc-card h3 {
+      font-size: 1em;
+    }
+  }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <ul>
+    <li><a href="about2.html">UMUM</a></li>
+    <li><a href="sosmed.html">SOSMED</a></li>
+    <li><a href="jobdesc.html" class="active">JOBDESC</a></li>
+    <li><a href="pendaftaran.html">PENDAFTARAN</a></li>
+  </ul>
+</nav>
+<!-- HEADER SAMA SEPERTI MENU UMUM -->
+<header>
+  <img src="mpklogo.png" alt="MPK Logo">
+  <h1 class="mpk-formal-title">MPK SMAN 1 SIMO</h1>
+  <div class="mpk-slogan">Bersatu Dalam Satu Asa</div>
+</header>
+<main>
+  <section>
+    <div class="about-bordered">
+      <h2>JOBDESC</h2>
+    </div>
+    <div class="jobdesc-card">
+      <h3 style="margin-top:0;">APA ITU MPK?</h3>
+      <p>
+        MPK (Majelis Perwakilan Kelas) adalah organisasi yang bertugas menampung dan mewujudkan seluruh aspirasi siswa. Selain itu, MPK juga mempunyai tugas-tugas berikut:
+      </p>
+      <ul>
+        <li>Bertanggung jawab kepada sekolah atas kerja OSIS/MPK</li>
+        <li>Menerima atau menolak rancangan program kerja OSIS</li>
+        <li>Melakukan pengawasan dan evaluasi terhadap kinerja OSIS</li>
+      </ul>
+
+        <h3>Visi MPK</h3>
+      <ul>
+        <li>Visi MPK adalah menjadikan MPK SMA Negeri 1 Simo menuju organisasi yang terpercaya dan bertanggung jawab yang didasari oleh 4 dasar yaitu jujur, adil, amanah dan disiplin yang dilandasi oleh iman dan takwa</li>
+      </ul>
+      <h3>Misi MPK</h3>
+       <ul>
+        <li>Menjadikan MPK sebagai wadah aspirasi yang dipercaya oleh seluruh warga SMA Negeri 1 Simo </li>
+        <li>Menjunjung tinggi akses keterbukaan </li>
+        <li>Meningkatkan koordinasi dan sinkronisasi antar ekstrakurikuler dan OSIS</li>
+       </ul>
+      <h3>Tugas Ketua</h3>
+      <ul>
+
+        <li>Bertanggung jawab atas seluruh anggota dan kinerja MPK</li>
+        <li>Mengkoordinir semua anggota dalan setiap kegiatan MPK</li>
+        <li>Memberhentikan anggota MPK berdasarkan musyawarah
+dengan seluruh anggota MPK
+</li>
+      </ul>
+
+      <h3>Tugas Wakil Ketua</h3>
+      <ul>
+        <li>Membantu dan bekerjasama dengan Ketua MPK</li>
+        <li>Menggantikan Ketua jika berhalangan hadir</li>
+      </ul>
+
+      <h3>Tugas Sekretaris</h3>
+      <ul>
+        <li>Mengurus seluruh administrasi yang diperlukan dalam MPK</li>
+        <li>Melaporkan hasil rapat kepada seluruh anggota MPK</li>
+        <li>Bertindak sebagai jarkom (jaringan komunikasi)</li>
+      </ul>
+
+      <h3>Tugas Bendahara</h3>
+      <ul>
+        <li>menghimpun dana kas dari
+seluruh anggota MPK</li>
+        <li>Mengatur anggaran
+pendapatan dan belanja MPK</li>
+      </ul>
+
+      <h3>Tugas Badan Advokasi</h3>
+      <ul>
+        <li>Menjadi humas serta menyiapkan bahan rapat</li>
+        <li>Menerima atau menolak rencana garis besar OSIS</li>
+        <li>Penghubung antara OSIS dan MPK</li>
+        <li>Menjalankan fungsi regulasi, yaitu membuat peraturan tata tertib MPK</li>
+        <li>Melakukan regenerasi MPK melalui rekrutmen atau seleksi terbuka setiap tahunnya</li>
+        <li>Mengkoreksi dan meng-acc proposal program OSIS</li>
+        <li>Menyebarkan kertas saran untuk menampung aspirasi siswa</li>
+      </ul>
+
+      <h3>Tugas Komisi A</h3>
+      <ul>
+        <li>
+          Mengawasi kinerja sie 1, 2, dan 7 di OSIS:
+          <ul style="margin-top:8px; margin-bottom:0;">
+            <li>Sie 1: Keimanan dan ketakwaan terhadap Tuhan YME</li>
+            <li>Sie 2: Kepribadian dan budi pekerti luhur</li>
+            <li>Sie 7: Kesehatan jasmani dan rohani</li>
+          </ul>
+        </li>
+        <li>
+          Membuat laporan pertanggungjawaban hasil kegiatan yang diadakan oleh sie tersebut
+        </li>
+      </ul>
+
+      <h3>Tugas Komisi B</h3>
+      <ul>
+        <li>
+          Mengawasi kinerja sie 3 dan sie 5 dalam OSIS:
+          <ul style="margin-top:8px; margin-bottom:0;">
+            <li>Sie 3: Bela negara</li>
+            <li>Sie 5: Demokrasi, HAM, dan kepemimpinan</li>
+          </ul>
+        </li>
+        <li>
+          Membuat laporan pertanggungjawaban hasil kegiatan yang diadakan sie tersebut
+        </li>
+      </ul>
+
+      <h3>Tugas Komisi C</h3>
+      <ul>
+        <li>
+          Mengawasi kinerja sie 4, 9, dan 10 dalam OSIS:
+          <ul style="margin-top:8px; margin-bottom:0;">
+            <li>Sie 4: Prestasi akademik</li>
+            <li>Sie 9: Teknologi informasi dan komunikasi</li>
+            <li>Sie 10: Komunikasi bahasa Inggris</li>
+          </ul>
+        </li>
+        <li>
+          Membuat laporan pertanggungjawaban hasil kegiatan dari sie tersebut
+        </li>
+      </ul>
+
+      <h3>Tugas Komisi D</h3>
+      <ul>
+        <li>
+          Mengawasi kinerja sie 6 dan sie 8 dalam OSIS:
+          <ul style="margin-top:8px; margin-bottom:0;">
+            <li>Sie 6: Kewirausahaan</li>
+            <li>Sie 8: Apresiasi seni dan budaya</li>
+          </ul>
+        </li>
+        <li>
+          Membuat laporan pertanggungjawaban hasil kegiatan dari sie tersebut
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2025 MPK - All Rights Reserved</p>
+  <p>Develops by MPK SMAN 1 SIMO</p>
+</footer>
+<script>
+  // Fade-in on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    document.documentElement.classList.add('loaded');
+    setTimeout(function() {
+      document.querySelectorAll('main,header,footer,section').forEach(function(el){
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    }, 50);
+  });
+</script>
+</body>
+</html>
